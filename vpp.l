@@ -402,7 +402,7 @@ MEM		\[[^;\n\]]*\]
 <INITIAL>\\::		{printf("::");}
 <COPY>\\::		{store_it("::",FALSE,FALSE);}
 
-<*>::			{}
+<*>::			{printf("::");}
 
 <INITIAL,MPP>{NMBR10}			{strcpy(ttid, yytext); return VPPTTNUM;}
 <INITIAL,MPP>{DIGIT10}*\.{DIGIT10}+	{strcpy(ttid, yytext);return VPPTTREALNUM;}
@@ -445,8 +445,6 @@ MEM		\[[^;\n\]]*\]
 <COPY>.		{store_it(yytext,FALSE,FALSE);}
 <INITIAL>{NEWLINE} {printf("\n");do_comment_count(FALSE,nl_count);nl_count++;}
 <INITIAL>.	{printf("%c",yytext[0]);}
-
-. { fprintf(stderr, "%s", yytext); }
 
 %%
 

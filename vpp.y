@@ -72,6 +72,8 @@ varp *vp1;
     varp  *vp;			/* variable identifier pointer */
 }
 
+%printer { fprintf(stderr, "'%c'", $$); } <*>
+
 
 %token TTIF
 %token TTIFDEF
