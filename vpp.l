@@ -107,12 +107,12 @@ int tick_saved_state = -1;
 
 #include <stdarg.h>
 
-int
+static int
 printf(const char *s, ...)
 {
         va_list ap;
         va_start (ap, s);
-        int r = fprintf(stderr, s, ap);
+        int r = vfprintf(stdout, s, ap);
         va_end(ap);
         return r;
 }
