@@ -51,6 +51,8 @@ copyright notice and this notice must be preserved on all copies.  */
 #include "./common.h"
 #include "./yacc_stuff.h"
 #include "./proto.h"
+#include <gio/gio.h>
+
 
 char ttid[MAXNAME];
 var_list *head_table = NULL;
@@ -62,9 +64,10 @@ int yyerror_count;
 
 varp *vp1;
 
-#define YYFPRINTF(Stream, ...) fprintf(stderr, __VA_ARGS__)
 %}
 
+%param {GOutputStream *g_stream}
+%param {errHandle *eh}
 %union {
     int   ival;			/* integer value */
     char  *cp;			/* character pointer */
@@ -72,7 +75,18 @@ varp *vp1;
     varp  *vp;			/* variable identifier pointer */
 }
 
-%printer { fprintf(stderr, "'%c'", $$); } <*>
+%code requires {
+        #include "../../src/parse/bison/errhandle.h"
+}
+
+%printer { g_output_stream_vprintf(g_stream, "'%c'", $$); } <*>
+
+%code provides {	
+	#define YY_DECL \
+	int VPP_lex(VPPSTYPE* yylval_param, VPPLTYPE *yylloc, VPPscan_t yyscanner, errHandle *eh)
+	YY_DECL;
+	void VPPerror(VPPLTYPE *yylloc, VPPscan_t scanner, errHandle *eh, const char *msg);
+}
 
 
 %token TTIF
@@ -581,11 +595,12 @@ identifier : TTNAME
  **********************************************************************/
 %%
 
+/*
 void
-VPPerror(char *s)
+VPPerror(VPPLTYPE *yylloc, VPPscan_t scanner, errHandle *eh, const char *s);
 {
-    int len_tok; /* length of yytext */
-    int len_line; /* length of current line */
+    int len_tok; 
+    int len_line;
     int i;
 
     fprintf(stderr,"%5d:%s\n",nl_count-1,old_line);
@@ -601,13 +616,25 @@ VPPerror(char *s)
     fprintf(stderr,"%s\n\tfile '%s'",s, current_file);
     fprintf(stderr," near line %d\n",nl_count);
 
-    /* Keep track of number of errors for program exit. */
     ++yyerror_count;
     if (yyerror_count > 100) {
 	fflush(stdout);
 	fprintf(stderr, "\nToo many errors, giving up.\n");
 	exit(yyerror_count);
     }
+}
+*/
+void 
+VPPerror(HIGHSV_LTYPE *yylloc, yyscan_t scanner, errHandle *eh, const char *msg)
+{
+        if (!eh) {
+            die(" because of %s", msg);
+            return;
+        }
+        eh->pErr(eh, msg, yylloc->first_line, yylloc->first_column, yylloc->last_line, yylloc->last_column);
+	fprintf(stderr, "parsing failed at: ");
+	YY_LOCATION_PRINT(stderr, *yylloc);
+	die(" because of %s", msg);
 }
 
 int

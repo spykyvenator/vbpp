@@ -106,15 +106,23 @@ int tick_saved_state = -1;
 #define ME 3
 
 #include <stdarg.h>
+#include <gio/gio.h>
 
-static int
-printf(const char *s, ...)
+#define printf vpp_printf
+
+extern GOutputStream *g_stream;
+
+static int 
+vpp_printf(const char *s, ...)
 {
-        va_list ap;
-        va_start (ap, s);
-        int r = vfprintf(stdout, s, ap);
-        va_end(ap);
-        return r;
+	va_list ap;
+	gsize size;
+
+	va_start(ap, s);
+	gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
+	va_end(ap);
+
+	return r == TRUE;
 }
 
 %}
