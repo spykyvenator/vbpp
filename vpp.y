@@ -1,5 +1,97 @@
 %define api.prefix {VPP}
 %define api.token.prefix {VPP}
+%define api.header.include {"vpp_bison.h"}
+%define api.pure full
+%define locations
+
+%code requires {
+	#include <gio/gio.h>
+        #include "../../src/parse/bison/errhandle.h"
+	typedef void * vppscan_t;
+
+#define DELTA 0.0001
+
+#define INTEGER 0
+#define REAL 1
+#define STRING 3
+#define QUOTED_STRING 98
+#define NMBR 99
+
+#define ADD 4
+#define SUB 5
+#define MULT 6
+#define DIV 7
+#define MOD 8
+#define EQ 9
+#define NEQ 10
+#define CASEEQ 11
+#define CASENEQ 12
+#define AND 13
+#define OR 14
+#define LT 15
+#define LEQ 16
+#define GT 17
+#define GEQ 18
+#define BITAND 19
+#define BITOR 20
+#define BITXOR 21
+#define BITXNOR 22
+#define SHIFTR 23
+#define SHIFTL 24
+
+#define UPLUS 25
+#define UMINUS 26
+#define UNOT 27
+#define UTILDA 28
+#define UAND 29
+#define UNAND 30
+#define UNOR 31
+#define UPIPE 32
+#define UCARAT 33
+#define UXNOR 34
+
+#define TRINARY 35
+
+#define ID_SINGLE_EXPR 36
+#define ID_DOUBLE_EXPR 37
+#define CONCATENATION 38
+#define MULTIPLE_CONCATENATION 39
+#define FUNCTION 40
+
+#define MINTYPMAX 41
+#define POWER 42
+#define LOG2 43
+#define ROUND 44
+#define CEIL 45
+#define FLOOR 46
+#define MAX 47
+#define MIN 48
+#define ABS 49
+#define STOI 50
+#define ITOS 51
+#define SUBSTR 52
+#define SYSTEM 53
+#define EVEN 54
+#define ODD 55
+
+#define IDENT_REF_IDENT 0
+#define IDENT_REF_ONE_EXPR 1
+#define IDENT_REF_TWO_EXPR 2
+#define IDENT_REF_CONCAT 3
+
+#define STMT_BLOCKING 0
+#define STMT_NON_BLOCKING 1
+#define STMT_IF 2
+#define STMT_CASE 3
+#define STMT_CASEZ 4
+#define STMT_CASEX 5
+#define STMT_FOREVER 6
+#define STMT_REPEAT 7
+#define STMT_WHILE 8
+#define STMT_FOR 9
+#define STMT_WAIT 10
+#define STMT_EVENT_TRIGGER 11
+}
 
 %{
 /* Copyright (C) 1996 Himanshu M. Thaker
@@ -51,7 +143,6 @@ copyright notice and this notice must be preserved on all copies.  */
 #include "./common.h"
 #include "./yacc_stuff.h"
 #include "./proto.h"
-#include <gio/gio.h>
 
 
 char ttid[MAXNAME];
@@ -66,8 +157,10 @@ varp *vp1;
 
 %}
 
-%param {GOutputStream *g_stream}
+%param {vppscan_t scanner}
 %param {errHandle *eh}
+%param {GOutputStream *g_stream}
+
 %union {
     int   ival;			/* integer value */
     char  *cp;			/* character pointer */
@@ -75,17 +168,13 @@ varp *vp1;
     varp  *vp;			/* variable identifier pointer */
 }
 
-%code requires {
-        #include "../../src/parse/bison/errhandle.h"
-}
-
-%printer { g_output_stream_vprintf(g_stream, "'%c'", $$); } <*>
+%printer { g_output_stream_printf(g_stream, NULL, NULL, NULL, "'%c'", $$); } <*>
 
 %code provides {	
 	#define YY_DECL \
-	int VPP_lex(VPPSTYPE* yylval_param, VPPLTYPE *yylloc, VPPscan_t yyscanner, errHandle *eh)
+	int VPPlex(VPPSTYPE *yylval, VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream)
 	YY_DECL;
-	void VPPerror(VPPLTYPE *yylloc, VPPscan_t scanner, errHandle *eh, const char *msg);
+	void VPPerror(VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream, const char *msg);
 }
 
 
@@ -156,7 +245,7 @@ varp *vp1;
 %type <cp> identifier
 
 %%
-source_text : /* empty */
+source_text : %empty /* empty */
 	| source_text if_declaration
 	| source_text ifdef_declaration
 	| source_text ifndef_declaration
@@ -223,7 +312,7 @@ case_declaration : TTCASE {set_to_vpp_mode();} expression optional_colon '\n'
 		}
 	;
 
-optional_colon : /* empty */
+optional_colon : %empty /* empty */
 	| ':'
 	;
 
@@ -482,7 +571,7 @@ endif_declaration : TTENDIF {set_to_vpp_mode();} vpp_line_termination_opt
 		}
         ;
 
-vpp_line_termination_opt : /* empty */
+vpp_line_termination_opt : %empty /* empty */
 	| vpp_line_termination
 	;
 
@@ -512,7 +601,7 @@ let_declaration : TTLET {set_to_vpp_mode();}
 		}
 	;
 
-optional_semi : /* empty */
+optional_semi : %empty /* empty */
 	| ';'
 	;
 
@@ -625,7 +714,7 @@ VPPerror(VPPLTYPE *yylloc, VPPscan_t scanner, errHandle *eh, const char *s);
 }
 */
 void 
-VPPerror(HIGHSV_LTYPE *yylloc, yyscan_t scanner, errHandle *eh, const char *msg)
+VPPerror(VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream, const char *msg)
 {
         if (!eh) {
             die(" because of %s", msg);
@@ -635,10 +724,4 @@ VPPerror(HIGHSV_LTYPE *yylloc, yyscan_t scanner, errHandle *eh, const char *msg)
 	fprintf(stderr, "parsing failed at: ");
 	YY_LOCATION_PRINT(stderr, *yylloc);
 	die(" because of %s", msg);
-}
-
-int
-yywrap ()
-{
-    return (1);
 }

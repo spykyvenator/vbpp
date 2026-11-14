@@ -1,4 +1,4 @@
-%option prefix="VPP" noyywrap nodefault 
+%option prefix="VPP" noyywrap nodefault noyywrap reentrant bison-bridge noinput yylineno
 %p 6000
 %e 2000
 
@@ -35,6 +35,7 @@ copyright notice and this notice must be preserved on all copies.  */
 
 #include "common.h"
 #include "yacc_stuff.h"
+#include "vpp_bison.h"
 #include "proto.h"
 #include "vpp_yacc.h"
 #include <ctype.h>
@@ -466,8 +467,10 @@ store_it(char *str, int subst, int expand_define)
 
     if ((strcmp(str,"\n") != 0) && (!subst)) {
 	len = strlen(line) + strlen(str);
-	if (len > MAXNAME)
-	    VPPerror("line too long");
+	if (len > MAXNAME) {
+            fprintf(stderr, "line too long");
+	    //VPPerror("line too long");
+        }
 	else
 	    sprintf(line, "%s%s", line, str);
     }
@@ -929,7 +932,7 @@ print_variable(char *name, int expand_define)
 	vvp = get_variable_ref(STRING,name);
 	if (vvp == NULL) {
 	    sprintf(strg,"ERROR : `%s' not defined",name);
-	    VPPerror(strg);
+	    //VPPerror(strg);
 	}
 	else {
 	    if ((vvp->strg)[0] == '"') {
@@ -964,8 +967,10 @@ store_lines()
     }
     else {
 	int len = strlen(current_line) + strlen(yytext);
-	if (len > MAXNAME)
-	    VPPerror("line too long");
+	if (len > MAXNAME) {
+            sprintf(strg, "ERROR: line too long");
+	    //VPPerror("line too long");
+        }
 	else
 	    strcat(current_line, yytext);
     }
