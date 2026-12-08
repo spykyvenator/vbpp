@@ -2,6 +2,7 @@
 #include "yacc_stuff.h"
 #include "proto.h"
 #include <math.h>
+#include "vpp_bison.h"
 
 extern var_list *head_table;
 extern var_values *head_variable_list;

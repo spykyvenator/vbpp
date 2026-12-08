@@ -35,11 +35,11 @@ copyright notice and this notice must be preserved on all copies.  */
 
 #include "common.h"
 #include "yacc_stuff.h"
-#include "vpp_bison.h"
 #include "proto.h"
 #include "vpp_yacc.h"
 #include <ctype.h>
 #include <math.h>
+#include "vpp_bison.h"
 
 extern int fileno(FILE *);
 extern char ttid[]; /* From vpp.y */
@@ -107,7 +107,6 @@ int tick_saved_state = -1;
 #define ME 3
 
 #include <stdarg.h>
-#include <gio/gio.h>
 
 #define printf vpp_printf
 
@@ -527,9 +526,9 @@ store_it(char *str, int subst, int expand_define)
 		}
 	    }
 	    else {
-		if ((vvp = get_variable_ref(STRING,str+1)) == NULL) {
+		if ((vvp = get_variable_ref(VPPSTRING,str+1)) == NULL) {
 		    sprintf(nn,"ERROR : `%s' not defined",str+1);
-		    VPPerror(nn);
+		    //VPPerror(nn);
 		}
 		code_pointer->tail->ll_type = CODE_POINTER2;
 		code_pointer->tail->item =
@@ -638,7 +637,7 @@ lookup_define(names *table[], char *macro_name)
         int  len = strlen(macro_name);
 
         if (macro_name[len - 1] != '}') {
-            VPPerror("ERROR : missing '}'\n");
+            //VPPerror("ERROR : missing '}'\n");
             return(NULL);
         } else {
             int i = 0;
@@ -929,7 +928,7 @@ print_variable(char *name, int expand_define)
     }
     else if (is_keyword(name)) printf("`%s",name);
     else {
-	vvp = get_variable_ref(STRING,name);
+	vvp = get_variable_ref(VPPSTRING,name);
 	if (vvp == NULL) {
 	    sprintf(strg,"ERROR : `%s' not defined",name);
 	    //VPPerror(strg);

@@ -5,74 +5,74 @@
 %define locations
 
 %code requires {
-	#include <gio/gio.h>
+        #include <gio/gio.h>
         #include "../../src/parse/bison/errhandle.h"
 	typedef void * vppscan_t;
 
 #define DELTA 0.0001
 
-#define INTEGER 0
-#define REAL 1
-#define STRING 3
-#define QUOTED_STRING 98
-#define NMBR 99
+#define VPPINTEGER 0
+#define VPPREAL 1
+#define VPPSTRING 3
+#define VPPQUOTED_STRING 98
+#define VPPNMBR 99
 
-#define ADD 4
-#define SUB 5
-#define MULT 6
-#define DIV 7
-#define MOD 8
-#define EQ 9
-#define NEQ 10
-#define CASEEQ 11
-#define CASENEQ 12
-#define AND 13
-#define OR 14
-#define LT 15
-#define LEQ 16
-#define GT 17
-#define GEQ 18
-#define BITAND 19
-#define BITOR 20
-#define BITXOR 21
-#define BITXNOR 22
-#define SHIFTR 23
-#define SHIFTL 24
+#define VPPADD 4
+#define VPPSUB 5
+#define VPPMULT 6
+#define VPPDIV 7
+#define VPPMOD 8
+#define VPPEQ 9
+#define VPPNEQ 10
+#define VPPCASEEQ 11
+#define VPPCASENEQ 12
+#define VPPAND 13
+#define VPPOR 14
+#define VPPLT 15
+#define VPPLEQ 16
+#define VPPGT 17
+#define VPPGEQ 18
+#define VPPBITAND 19
+#define VPPBITOR 20
+#define VPPBITXOR 21
+#define VPPBITXNOR 22
+#define VPPSHIFTR 23
+#define VPPSHIFTL 24
 
-#define UPLUS 25
-#define UMINUS 26
-#define UNOT 27
-#define UTILDA 28
-#define UAND 29
-#define UNAND 30
-#define UNOR 31
-#define UPIPE 32
-#define UCARAT 33
-#define UXNOR 34
+#define VPPUPLUS 25
+#define VPPUMINUS 26
+#define VPPUNOT 27
+#define VPPUTILDA 28
+#define VPPUAND 29
+#define VPPUNAND 30
+#define VPPUNOR 31
+#define VPPUPIPE 32
+#define VPPUCARAT 33
+#define VPPUXNOR 34
 
-#define TRINARY 35
+#define VPPTRINARY 35
 
-#define ID_SINGLE_EXPR 36
-#define ID_DOUBLE_EXPR 37
-#define CONCATENATION 38
-#define MULTIPLE_CONCATENATION 39
-#define FUNCTION 40
+#define VPPID_SINGLE_EXPR 36
+#define VPPID_DOUBLE_EXPR 37
+#define VPPCONCATENATION 38
+#define VPPMULTIPLE_CONCATENATION 39
+#define VPPFUNCTION 40
 
-#define MINTYPMAX 41
-#define POWER 42
-#define LOG2 43
-#define ROUND 44
-#define CEIL 45
-#define FLOOR 46
-#define MAX 47
-#define MIN 48
-#define ABS 49
-#define STOI 50
-#define ITOS 51
-#define SUBSTR 52
-#define SYSTEM 53
-#define EVEN 54
-#define ODD 55
+#define VPPMINTYPMAX 41
+#define VPPPOWER 42
+#define VPPLOG2 43
+#define VPPROUND 44
+#define VPPCEIL 45
+#define VPPFLOOR 46
+#define VPPMAX 47
+#define VPPMIN 48
+#define VPPABS 49
+#define VPPSTOI 50
+#define VPPITOS 51
+#define VPPSUBSTR 52
+#define VPPSYSTEM 53
+#define VPPEVEN 54
+#define VPPODD 55
 
 #define IDENT_REF_IDENT 0
 #define IDENT_REF_ONE_EXPR 1
@@ -172,9 +172,9 @@ varp *vp1;
 
 %code provides {	
 	#define YY_DECL \
-	int VPPlex(VPPSTYPE *yylval, VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream)
+            int VPPlex(VPPSTYPE *yylval, VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream)
 	YY_DECL;
-	void VPPerror(VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream, const char *msg);
+        void VPPerror(VPPLTYPE *yylloc, vppscan_t scanner, errHandle *eh, GOutputStream *g_stream, const char *msg);
 }
 
 
@@ -610,62 +610,62 @@ expression : primary {$$ = $1;}
 	 * unary operators ...
 	 *	+ - ! ~ & ~& | ^| ^  ~^
 	 */
-	| '+' primary %prec UNARY {$$ = create_expression(UPLUS,$2,NULL,NULL);}
-	| '-' primary %prec UNARY {$$ = create_expression(UMINUS,$2,NULL,NULL);}
-	| '!' primary %prec UNARY {$$ = create_expression(UNOT,$2,NULL,NULL);}
-	| '~' primary %prec UNARY {$$ = create_expression(UTILDA,$2,NULL,NULL);}
-	| '&' primary %prec UNARY {$$ = create_expression(UAND,$2,NULL,NULL);}
-	| TTL_NAND primary %prec UNARY {$$ = create_expression(UNAND,$2,NULL,NULL);}
-	| TTL_NOR primary %prec UNARY /* +++ lrm : NOTE not in lrm */ {$$ = create_expression(UNOR,$2,NULL,NULL);}
-	| '|' primary %prec UNARY {$$ = create_expression(UPIPE,$2,NULL,NULL);}
-	| '^' primary %prec UNARY {$$ = create_expression(UCARAT,$2,NULL,NULL);}
-	| TTL_XNOR primary %prec UNARY {$$ = create_expression(UXNOR,$2,NULL,NULL);}
+	| '+' primary %prec UNARY {$$ = create_expression(VPPUPLUS,$2,NULL,NULL);}
+	| '-' primary %prec UNARY {$$ = create_expression(VPPUMINUS,$2,NULL,NULL);}
+	| '!' primary %prec UNARY {$$ = create_expression(VPPUNOT,$2,NULL,NULL);}
+	| '~' primary %prec UNARY {$$ = create_expression(VPPUTILDA,$2,NULL,NULL);}
+	| '&' primary %prec UNARY {$$ = create_expression(VPPUAND,$2,NULL,NULL);}
+	| TTL_NAND primary %prec UNARY {$$ = create_expression(VPPUNAND,$2,NULL,NULL);}
+	| TTL_NOR primary %prec UNARY /* +++ lrm : NOTE not in lrm */ {$$ = create_expression(VPPUNOR,$2,NULL,NULL);}
+	| '|' primary %prec UNARY {$$ = create_expression(VPPUPIPE,$2,NULL,NULL);}
+	| '^' primary %prec UNARY {$$ = create_expression(VPPUCARAT,$2,NULL,NULL);}
+	| TTL_XNOR primary %prec UNARY {$$ = create_expression(VPPUXNOR,$2,NULL,NULL);}
 	/*
  	 * binary operators ...
 	 *	+ - * / % == != && || < <= > >= & | ^ >> <<
  	 */
-	| expression '+' expression {$$ = create_expression(ADD,$1,$3,NULL);}
-	| expression '-' expression {$$ = create_expression(SUB,$1,$3,NULL);}
-	| expression '*' expression {$$ = create_expression(MULT,$1,$3,NULL);}
-	| expression '/' expression {$$ = create_expression(DIV,$1,$3,NULL);}
-	| expression '%' expression {$$ = create_expression(MOD,$1,$3,NULL);}
-	| expression TTL_EQ expression {$$ = create_expression(EQ,$1,$3,NULL);}
-	| expression TTL_NEQ expression {$$ = create_expression(NEQ,$1,$3,NULL);}
-	| expression TTL_AND expression {$$ = create_expression(AND,$1,$3,NULL);}
-	| expression TTL_OR expression {$$ = create_expression(OR,$1,$3,NULL);}
-	| expression '<' expression {$$ = create_expression(LT,$1,$3,NULL);}
-	| expression TTL_LEQ expression {$$ = create_expression(LEQ,$1,$3,NULL);}
-	| expression '>' expression {$$ = create_expression(GT,$1,$3,NULL);}
-	| expression TTL_GEQ expression {$$ = create_expression(GEQ,$1,$3,NULL);}
-	| expression '&' expression {$$ = create_expression(BITAND,$1,$3,NULL);}
-	| expression '|' expression {$$ = create_expression(BITOR,$1,$3,NULL);}
-	| expression '^' expression {$$ = create_expression(BITXOR,$1,$3,NULL);}
-	| expression TTL_SHIFTR expression {$$ = create_expression(SHIFTR,$1,$3,NULL);}
-	| expression TTL_SHIFTL expression {$$ = create_expression(SHIFTL,$1,$3,NULL);}
-	| expression TT_POWER expression {$$ = create_expression(POWER,$1,$3,NULL);}
-	| TTLOG2 '(' expression ')' {$$ = create_expression(LOG2,$3,NULL,NULL);}
-	| TTROUND '(' expression ')' {$$ = create_expression(ROUND,$3,NULL,NULL);}
-	| TTCEIL '(' expression ')' {$$ = create_expression(CEIL,$3,NULL,NULL);}
-	| TTFLOOR '(' expression ')' {$$ = create_expression(FLOOR,$3,NULL,NULL);}
-	| TTEVEN '(' expression ')' {$$ = create_expression(EVEN,$3,NULL,NULL);}
-	| TTODD '(' expression ')' {$$ = create_expression(ODD,$3,NULL,NULL);}
-	| TTMAX '(' expression ',' expression ')' {$$ = create_expression(MAX,$3,$5,NULL);}
-	| TTMIN '(' expression ',' expression ')' {$$ = create_expression(MIN,$3,$5,NULL);}
-	| TTABS '(' expression ')' {$$ = create_expression(ABS,$3,NULL,NULL);}
-	| TTSTOI '(' expression ')' {$$ = create_expression(STOI,$3,NULL,NULL);}
-	| TTITOS '(' expression ',' expression ')' {$$ = create_expression(ITOS,$3,$5,NULL);}
-	| TTSUBSTR '(' expression ',' expression ',' expression ')' {$$ = create_expression(SUBSTR,$3,$5,$7);}
-	| TTSYSTEM '(' expression ')' {$$ = create_expression(SYSTEM,$3,NULL,NULL);}
+	| expression '+' expression {$$ = create_expression(VPPADD,$1,$3,NULL);}
+	| expression '-' expression {$$ = create_expression(VPPSUB,$1,$3,NULL);}
+	| expression '*' expression {$$ = create_expression(VPPMULT,$1,$3,NULL);}
+	| expression '/' expression {$$ = create_expression(VPPDIV,$1,$3,NULL);}
+	| expression '%' expression {$$ = create_expression(VPPMOD,$1,$3,NULL);}
+	| expression TTL_EQ expression {$$ = create_expression(VPPEQ,$1,$3,NULL);}
+	| expression TTL_NEQ expression {$$ = create_expression(VPPNEQ,$1,$3,NULL);}
+	| expression TTL_AND expression {$$ = create_expression(VPPAND,$1,$3,NULL);}
+	| expression TTL_OR expression {$$ = create_expression(VPPOR,$1,$3,NULL);}
+	| expression '<' expression {$$ = create_expression(VPPLT,$1,$3,NULL);}
+	| expression TTL_LEQ expression {$$ = create_expression(VPPLEQ,$1,$3,NULL);}
+	| expression '>' expression {$$ = create_expression(VPPGT,$1,$3,NULL);}
+	| expression TTL_GEQ expression {$$ = create_expression(VPPGEQ,$1,$3,NULL);}
+	| expression '&' expression {$$ = create_expression(VPPBITAND,$1,$3,NULL);}
+	| expression '|' expression {$$ = create_expression(VPPBITOR,$1,$3,NULL);}
+	| expression '^' expression {$$ = create_expression(VPPBITXOR,$1,$3,NULL);}
+	| expression TTL_SHIFTR expression {$$ = create_expression(VPPSHIFTR,$1,$3,NULL);}
+	| expression TTL_SHIFTL expression {$$ = create_expression(VPPSHIFTL,$1,$3,NULL);}
+	| expression TT_POWER expression {$$ = create_expression(VPPPOWER,$1,$3,NULL);}
+	| TTLOG2 '(' expression ')' {$$ = create_expression(VPPLOG2,$3,NULL,NULL);}
+	| TTROUND '(' expression ')' {$$ = create_expression(VPPROUND,$3,NULL,NULL);}
+	| TTCEIL '(' expression ')' {$$ = create_expression(VPPCEIL,$3,NULL,NULL);}
+	| TTFLOOR '(' expression ')' {$$ = create_expression(VPPFLOOR,$3,NULL,NULL);}
+	| TTEVEN '(' expression ')' {$$ = create_expression(VPPEVEN,$3,NULL,NULL);}
+	| TTODD '(' expression ')' {$$ = create_expression(VPPODD,$3,NULL,NULL);}
+	| TTMAX '(' expression ',' expression ')' {$$ = create_expression(VPPMAX,$3,$5,NULL);}
+	| TTMIN '(' expression ',' expression ')' {$$ = create_expression(VPPMIN,$3,$5,NULL);}
+	| TTABS '(' expression ')' {$$ = create_expression(VPPABS,$3,NULL,NULL);}
+	| TTSTOI '(' expression ')' {$$ = create_expression(VPPSTOI,$3,NULL,NULL);}
+	| TTITOS '(' expression ',' expression ')' {$$ = create_expression(VPPITOS,$3,$5,NULL);}
+	| TTSUBSTR '(' expression ',' expression ',' expression ')' {$$ = create_expression(VPPSUBSTR,$3,$5,$7);}
+	| TTSYSTEM '(' expression ')' {$$ = create_expression(VPPSYSTEM,$3,NULL,NULL);}
 	;
 
 primary : TTNUM
-		{$$ = create_primary(NMBR,ttid,NULL,NULL,NULL);}
+		{$$ = create_primary(VPPNMBR,ttid,NULL,NULL,NULL);}
 	| TTREALNUM
-		{$$ = create_primary(REAL,ttid,NULL,NULL,NULL);}
+		{$$ = create_primary(VPPREAL,ttid,NULL,NULL,NULL);}
 	| TTNAME
-		{$$ = create_primary(STRING,ttid,NULL,NULL,NULL);}
+		{$$ = create_primary(VPPSTRING,ttid,NULL,NULL,NULL);}
 	| TTQS {
-	    	  $$ = create_primary(QUOTED_STRING,ttid,NULL,NULL,NULL);
+	    	  $$ = create_primary(VPPQUOTED_STRING,ttid,NULL,NULL,NULL);
 	       }
 	| '(' expression ')' {$$ = $2;}
 	;
