@@ -308,7 +308,7 @@ check_for_if(expr *ep, int ll_type, int active)
 		/* `if conditional can use arithmetic expressions. */
 		tmp = (int)evaluate_expression(ep);
 	    }
-	    else if (ep->ident == STRING) {
+	    else if (ep->ident == VPPSTRING) {
 		/* `ifdef/`ifndef conditionals use names only. */
 		double val;
 		tmp = get_define_value(ep->u.strg, &val);
@@ -511,7 +511,7 @@ void
 traverse_expression(expr *ep)
 {
     if (ep != NULL) {
-	if (ep->ident == SUBSTR) {
+	if (ep->ident == VPPSUBSTR) {
 	    printf("SUBSTR(");
 	    traverse_expression(ep->ep1);
 	    printf(",");
@@ -540,54 +540,54 @@ traverse_expression(expr *ep)
 void
 print_operand(expr *ep)
 {
-	if ((ep->ident == STRING) || (ep->ident == NMBR) ||
-	    (ep->ident == REAL)) printf("%s",ep->u.strg);
-	else if (ep->ident == QUOTED_STRING) printf("%s",ep->u.strg);
-	else if (ep->ident == ADD) printf(" PLUS ");
-	else if (ep->ident == SUB) printf(" MINUS ");
-	else if (ep->ident == MULT) printf(" MULT ");
-	else if (ep->ident == DIV) printf(" DIV ");
-	else if (ep->ident == MOD) printf(" MOD ");
-	else if (ep->ident == EQ) printf(" EQ ");
-	else if (ep->ident == NEQ) printf(" NEQ ");
-	else if (ep->ident == CASEEQ) printf(" CASEEQ ");
-	else if (ep->ident == CASENEQ) printf(" CASENEQ ");
-	else if (ep->ident == AND) printf(" AND ");
-	else if (ep->ident == OR) printf(" OR ");
-	else if (ep->ident == LT) printf(" LT ");
-	else if (ep->ident == LEQ) printf(" LEQ ");
-	else if (ep->ident == GT) printf(" GT ");
-	else if (ep->ident == GEQ) printf(" GEQ ");
-	else if (ep->ident == BITAND) printf(" BITAND ");
-	else if (ep->ident == BITOR) printf(" BITOR ");
-	else if (ep->ident == BITXOR) printf(" BITXOR ");
-	else if (ep->ident == BITXNOR) printf(" BITXNOR ");
-	else if (ep->ident == SHIFTR) printf(" SHIFTR ");
-	else if (ep->ident == SHIFTL) printf(" SHIFTL ");
-	else if (ep->ident == UPLUS) printf(" UPLUS ");
-	else if (ep->ident == UMINUS) printf(" UMINUS ");
-	else if (ep->ident == UNOT) printf(" UNOT ");
-	else if (ep->ident == UTILDA) printf(" UTILDA ");
-	else if (ep->ident == UAND) printf(" UAND ");
-	else if (ep->ident == UNAND) printf(" UNAND ");
-	else if (ep->ident == UNOR) printf(" UNOR ");
-	else if (ep->ident == UPIPE) printf(" UPIPE ");
-	else if (ep->ident == UCARAT) printf(" UCARAT ");
-	else if (ep->ident == UXNOR) printf(" UXNOR ");
-	else if (ep->ident == POWER) printf(" ** ");
-	else if (ep->ident == LOG2) printf(" LOG2 ");
-	else if (ep->ident == ROUND) printf(" ROUND ");
-	else if (ep->ident == CEIL) printf(" CEIL ");
-	else if (ep->ident == FLOOR) printf(" FLOOR ");
-	else if (ep->ident == MAX) printf(" MAX ");
-	else if (ep->ident == MIN) printf(" MIN ");
-	else if (ep->ident == ABS) printf(" ABS ");
-	else if (ep->ident == STOI) printf(" STOI ");
-	else if (ep->ident == ITOS) printf(" ITOS ");
-	else if (ep->ident == SUBSTR) printf(" SUBSTR ");
-	else if (ep->ident == SYSTEM) printf(" SYSTEM ");
-	else if (ep->ident == EVEN) printf(" EVEN ");
-	else if (ep->ident == ODD) printf(" ODD ");
+	if ((ep->ident == VPPSTRING) || (ep->ident == VPPNMBR) ||
+	    (ep->ident == VPPREAL)) printf("%s",ep->u.strg);
+	else if (ep->ident == VPPQUOTED_STRING) printf("%s",ep->u.strg);
+	else if (ep->ident == VPPADD) printf(" PLUS ");
+	else if (ep->ident == VPPSUB) printf(" MINUS ");
+	else if (ep->ident == VPPMULT) printf(" MULT ");
+	else if (ep->ident == VPPDIV) printf(" DIV ");
+	else if (ep->ident == VPPMOD) printf(" MOD ");
+	else if (ep->ident == VPPEQ) printf(" EQ ");
+	else if (ep->ident == VPPNEQ) printf(" NEQ ");
+	else if (ep->ident == VPPCASEEQ) printf(" CASEEQ ");
+	else if (ep->ident == VPPCASENEQ) printf(" CASENEQ ");
+	else if (ep->ident == VPPAND) printf(" AND ");
+	else if (ep->ident == VPPOR) printf(" OR ");
+	else if (ep->ident == VPPLT) printf(" LT ");
+	else if (ep->ident == VPPLEQ) printf(" LEQ ");
+	else if (ep->ident == VPPGT) printf(" GT ");
+	else if (ep->ident == VPPGEQ) printf(" GEQ ");
+	else if (ep->ident == VPPBITAND) printf(" BITAND ");
+	else if (ep->ident == VPPBITOR) printf(" BITOR ");
+	else if (ep->ident == VPPBITXOR) printf(" BITXOR ");
+	else if (ep->ident == VPPBITXNOR) printf(" BITXNOR ");
+	else if (ep->ident == VPPSHIFTR) printf(" SHIFTR ");
+	else if (ep->ident == VPPSHIFTL) printf(" SHIFTL ");
+	else if (ep->ident == VPPUPLUS) printf(" UPLUS ");
+	else if (ep->ident == VPPUMINUS) printf(" UMINUS ");
+	else if (ep->ident == VPPUNOT) printf(" UNOT ");
+	else if (ep->ident == VPPUTILDA) printf(" UTILDA ");
+	else if (ep->ident == VPPUAND) printf(" UAND ");
+	else if (ep->ident == VPPUNAND) printf(" UNAND ");
+	else if (ep->ident == VPPUNOR) printf(" UNOR ");
+	else if (ep->ident == VPPUPIPE) printf(" UPIPE ");
+	else if (ep->ident == VPPUCARAT) printf(" UCARAT ");
+	else if (ep->ident == VPPUXNOR) printf(" UXNOR ");
+	else if (ep->ident == VPPPOWER) printf(" ** ");
+	else if (ep->ident == VPPLOG2) printf(" LOG2 ");
+	else if (ep->ident == VPPROUND) printf(" ROUND ");
+	else if (ep->ident == VPPCEIL) printf(" CEIL ");
+	else if (ep->ident == VPPFLOOR) printf(" FLOOR ");
+	else if (ep->ident == VPPMAX) printf(" MAX ");
+	else if (ep->ident == VPPMIN) printf(" MIN ");
+	else if (ep->ident == VPPABS) printf(" ABS ");
+	else if (ep->ident == VPPSTOI) printf(" STOI ");
+	else if (ep->ident == VPPITOS) printf(" ITOS ");
+	else if (ep->ident == VPPSUBSTR) printf(" SUBSTR ");
+	else if (ep->ident == VPPSYSTEM) printf(" SYSTEM ");
+	else if (ep->ident == VPPEVEN) printf(" EVEN ");
+	else if (ep->ident == VPPODD) printf(" ODD ");
 	else printf(" UNKNOWN ");
 }
 
@@ -715,7 +715,7 @@ create_variable_ref(char *name, expr *ep, int do_eval)
 	strcpy(tmp->name, name);
     }
     else tmp->name = NULL;
-    tmp->vvp = get_variable_ref(STRING,name);
+    tmp->vvp = get_variable_ref(VPPSTRING,name);
     if (tmp->vvp == NULL) {
 	tmp->vvp = create_variable(name, evaluate_expression(ep));
 	if (operand_is_string) {
@@ -762,7 +762,7 @@ create_variable(char *name, double dval)
 	while (tmp_head != NULL) {
 	    if (strcmp(name,tmp_head->name) == 0) {
 		tmp_head->value = (int)dval;
-		tmp_head->vtype = NMBR;
+		tmp_head->vtype = VPPNMBR;
 		if (tmp_head->strg != NULL) free (tmp_head->strg);
 		tmp_head->strg = double2ascii(dval);
 		return(tmp_head);
@@ -780,7 +780,7 @@ create_variable(char *name, double dval)
     strcpy(tmp_head->name,name);
     tmp_head->value = (int)dval;
     tmp_head->dval = 0.0;
-    tmp_head->vtype = NMBR;
+    tmp_head->vtype = VPPNMBR;
     tmp_head->strg = double2ascii(dval);
     tmp_head->next = NULL;
 
@@ -808,7 +808,7 @@ get_variable_ref(int ident, char *name)
     var_values *ttt;
     double dval;
 
-    if ((ident == NMBR) || (ident == REAL)) {
+    if ((ident == VPPNMBR) || (ident == VPPREAL)) {
 	ttt = MALLOC(var_values);
 	ttt->name = NULL;
 	ttt->next = NULL;
@@ -816,7 +816,7 @@ get_variable_ref(int ident, char *name)
 	ttt->dval = 0.0;
 	ascii2double(name,&dval);
 	ttt->strg = double2ascii(dval);
-	ttt->vtype = NMBR;
+	ttt->vtype = VPPNMBR;
 	return (ttt);
     }
     else {
@@ -907,44 +907,44 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 
     val = 0.0;
     operand_is_string = FALSE;
-    if ((ep->ident == NMBR) || (ep->ident == REAL) || (ep->ident == STRING)) {
+    if ((ep->ident == VPPNMBR) || (ep->ident == VPPREAL) || (ep->ident == VPPSTRING)) {
 	if (ep->vvp == NULL) {
 	    if (get_define_value(ep->u.strg, &val) != 0) {
 		sprintf(msg,"ERROR : variable `%s is undefined",ep->u.strg);
-		VPPerror(msg);
+		//VPPerror(msg);
 	    }
 	}
 	else {
             ascii2double(ep->vvp->strg, &val);
 	}
     }
-    else if ((ep->ident == QUOTED_STRING)) {
+    else if ((ep->ident == VPPQUOTED_STRING)) {
         operand_is_string = TRUE;
         ptr_to_string_operand = ep->u.strg;
     }
-    else if (ep->ident == ADD) {
+    else if (ep->ident == VPPADD) {
 	if (np == 2) val = tmp1 + tmp2;
 	else val = tmp1;
     }
-    else if (ep->ident == SUB) {
+    else if (ep->ident == VPPSUB) {
 	if (np == 2) val = tmp1 - tmp2;
 	else val = - tmp1;
     }
-    else if (ep->ident == MULT) {
+    else if (ep->ident == VPPMULT) {
 	val = tmp1 * tmp2;
     }
-    else if (ep->ident == DIV) {
+    else if (ep->ident == VPPDIV) {
 	if (tmp2 == 0) fprintf(stderr,"WARNING : divide by zero\n");
 	else val = tmp1 / tmp2;
     }
-    else if (ep->ident == MOD) {
+    else if (ep->ident == VPPMOD) {
 	if (tmp2 == 0) fprintf(stderr,"WARNING : modulo by zero\n");
 	else val = (double) (((int) tmp1) % ((int) tmp2));
     }
-    else if (ep->ident == POWER) {
+    else if (ep->ident == VPPPOWER) {
 	val = pow(tmp1,tmp2);
     }
-    else if (ep->ident == EQ) {
+    else if (ep->ident == VPPEQ) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -955,7 +955,7 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 == tmp2);
 	}
     }
-    else if (ep->ident == NEQ) {
+    else if (ep->ident == VPPNEQ) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -966,19 +966,19 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 != tmp2);
 	}
     }
-    else if (ep->ident == AND) {
+    else if (ep->ident == VPPAND) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = (int1 && int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == OR) {
+    else if (ep->ident == VPPOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = (int1 || int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == LT) {
+    else if (ep->ident == VPPLT) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -989,7 +989,7 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 < tmp2);
 	}
     }
-    else if (ep->ident == LEQ) {
+    else if (ep->ident == VPPLEQ) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -1000,7 +1000,7 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 <= tmp2);
 	}
     }
-    else if (ep->ident == GT) {
+    else if (ep->ident == VPPGT) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -1011,7 +1011,7 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 > tmp2);
 	}
     }
-    else if (ep->ident == GEQ) {
+    else if (ep->ident == VPPGEQ) {
 	if (is_an_integer(tmp1) && is_an_integer(tmp2)) {
 	    int1 = (int) round_int(tmp1);
 	    int2 = (int) round_int(tmp2);
@@ -1022,96 +1022,96 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = (tmp1 >= tmp2);
 	}
     }
-    else if (ep->ident == BITAND) {
+    else if (ep->ident == VPPBITAND) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 & int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == BITOR) {
+    else if (ep->ident == VPPBITOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 | int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == BITXOR) {
+    else if (ep->ident == VPPBITXOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 ^ int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == BITXNOR) {
+    else if (ep->ident == VPPBITXNOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = ~(int1 ^ int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == SHIFTR) {
+    else if (ep->ident == VPPSHIFTR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 >> int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == SHIFTL) {
+    else if (ep->ident == VPPSHIFTL) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 << int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == UPLUS) {
+    else if (ep->ident == VPPUPLUS) {
 	val = tmp1;
     }
-    else if (ep->ident == UMINUS) {
+    else if (ep->ident == VPPUMINUS) {
 	val = tmp1 * -1.0;
     }
-    else if (ep->ident == UNOT) {
+    else if (ep->ident == VPPUNOT) {
 	int1 = (int) round_int(tmp1);
 	if (int1 == 0) intval = TRUE;
 	else intval = FALSE;
 	val = intval * 1.0;
     }
-    else if (ep->ident == UTILDA) {
+    else if (ep->ident == VPPUTILDA) {
 	int1 = (int) round_int(tmp1);
 	intval = ~int1;
 	val = intval * 1.0;
     }
-    else if (ep->ident == UAND) {
+    else if (ep->ident == VPPUAND) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 && int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == UNAND) {
+    else if (ep->ident == VPPUNAND) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = !(int1 && int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == UNOR) {
+    else if (ep->ident == VPPUNOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = !(int1 || int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == UPIPE) {
+    else if (ep->ident == VPPUPIPE) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = int1 || int2;
 	val = intval * 1.0;
     }
-    else if (ep->ident == UCARAT) {
+    else if (ep->ident == VPPUCARAT) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = (int1 != int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == UXNOR) {
+    else if (ep->ident == VPPUXNOR) {
 	int1 = (int) round_int(tmp1);
 	int2 = (int) round_int(tmp2);
 	intval = !(int1 != int2);
 	val = intval * 1.0;
     }
-    else if (ep->ident == LOG2) {
+    else if (ep->ident == VPPLOG2) {
 	if (tmp1 <= 0.0) {
 	    fprintf(stderr,"ERROR : log2 of value <= 0\n");
 	}
@@ -1119,16 +1119,16 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	    val = log(tmp1) / log(2);
 	}
     }
-    else if (ep->ident == ROUND) {
+    else if (ep->ident == VPPROUND) {
 	val = round_int(tmp1);
     }
-    else if (ep->ident == CEIL) {
+    else if (ep->ident == VPPCEIL) {
 	val = ceil(tmp1);
     }
-    else if (ep->ident == FLOOR) {
+    else if (ep->ident == VPPFLOOR) {
 	val = floor(tmp1);
     }
-    else if (ep->ident == EVEN) {
+    else if (ep->ident == VPPEVEN) {
 	if (((int)tmp1) == 0) val = 1.0;
 	else {
 	    int1 = (int) (tmp1 / 2.0);
@@ -1139,7 +1139,7 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	      val = 1.0;
 	}
     }
-    else if (ep->ident == ODD) {
+    else if (ep->ident == VPPODD) {
 	if (((int)tmp1) == 0) val = 0.0;
 	else {
 	    int1 = (int) (tmp1 / 2.0);
@@ -1150,28 +1150,28 @@ perform_operand(int np, double tmp1, double tmp2, expr *ep)
 	      val = 0.0;
 	}
     }
-    else if (ep->ident == MAX) {
+    else if (ep->ident == VPPMAX) {
 	if (tmp1 > tmp2) val = tmp1;
 	else val = tmp2;
     }
-    else if (ep->ident == MIN) {
+    else if (ep->ident == VPPMIN) {
 	if (tmp1 < tmp2) val = tmp1;
 	else val = tmp2;
     }
-    else if (ep->ident == ABS) {
+    else if (ep->ident == VPPABS) {
 	if (tmp1 < 0.0) val = -1.0*tmp1;
 	else val = tmp1;
     }
-    else if (ep->ident == STOI) {
+    else if (ep->ident == VPPSTOI) {
 fprintf(stderr,"STOI call not currently implemented.\n");
     }
-    else if (ep->ident == ITOS) {
+    else if (ep->ident == VPPITOS) {
 fprintf(stderr,"ITOS call not currently implemented.\n");
     }
-    else if (ep->ident == SUBSTR) {
+    else if (ep->ident == VPPSUBSTR) {
 fprintf(stderr,"SUBSTR call not currently implemented.\n");
     }
-    else if (ep->ident == SYSTEM) {
+    else if (ep->ident == VPPSYSTEM) {
 fprintf(stderr,"SYSTEM call not currently implemented.\n");
     }
 
@@ -1316,7 +1316,7 @@ eval_stack(gen_ll *ll)
 		 * and now must do the last for statement, and then reevaluate
 		 * to see if we exit.
 		 */
-		vvp = get_variable_ref(STRING,forp->name2);
+		vvp = get_variable_ref(VPPSTRING,forp->name2);
 		vvp->strg = double2ascii(evaluate_expression(forp->ep2));
 		if (operand_is_string) {
 		    free(vvp->strg);

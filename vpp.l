@@ -1,7 +1,8 @@
-%option prefix="VPP" noyywrap nodefault noyywrap reentrant bison-bridge noinput yylineno
+%option prefix="VPP" noyywrap nodefault
 %p 6000
 %e 2000
 
+/*%option prefix="VPP" noyywrap nodefault reentrant noyywrap bison-bridge noinput yylineno*/
 %top {
 #define YYSTYPE VPPSTYPE
 #define YYSTATE VPPSTATE
@@ -119,7 +120,8 @@ vpp_printf(const char *s, ...)
 	gsize size;
 
 	va_start(ap, s);
-	gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
+	//gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
+	int r = puts(s);
 	va_end(ap);
 
 	return r == TRUE;
@@ -967,7 +969,8 @@ store_lines()
     else {
 	int len = strlen(current_line) + strlen(yytext);
 	if (len > MAXNAME) {
-            sprintf(strg, "ERROR: line too long");
+	    printf("Error: line too long");
+            //sprintf(strg, "ERROR: line too long");
 	    //VPPerror("line too long");
         }
 	else
