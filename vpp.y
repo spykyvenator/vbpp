@@ -269,10 +269,10 @@ source_text : %empty /* empty */
 	  }
 	;
 
-other_stuff : TTNAME {printf("%s", ttid);}
-	| TTNUM {printf("%s", ttid);}
-	| TTREALNUM {printf("%s", ttid);}
-	| TTWHITE {printf("%s", ttid);}
+other_stuff : TTNAME {g_output_stream_printf(g_stream, NULL, NULL, NULL, "%s", ttid);}
+	| TTNUM {g_output_stream_printf(g_stream, NULL, NULL, NULL, "%s", ttid);}
+	| TTREALNUM {g_output_stream_printf(g_stream, NULL, NULL, NULL, "%s", ttid);}
+	| TTWHITE {g_output_stream_printf(g_stream, NULL, NULL, NULL, "%s", ttid);}
 	;
 
 switch_declaration : TTSWITCH {set_to_vpp_mode();} expression '\n'

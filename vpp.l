@@ -41,6 +41,7 @@ copyright notice and this notice must be preserved on all copies.  */
 #include <ctype.h>
 #include <math.h>
 #include "vpp_bison.h"
+#include <gio/gio.h>
 
 extern int fileno(FILE *);
 extern char ttid[]; /* From vpp.y */
@@ -120,8 +121,7 @@ vpp_printf(const char *s, ...)
 	gsize size;
 
 	va_start(ap, s);
-	//gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
-	int r = puts(s);
+	gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
 	va_end(ap);
 
 	return r == TRUE;
