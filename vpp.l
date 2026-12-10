@@ -112,7 +112,7 @@ int tick_saved_state = -1;
 
 #define printf vpp_printf
 
-extern GOutputStream *g_stream;
+extern GOutputStream *g_stream_copy;
 
 static int 
 vpp_printf(const char *s, ...)
@@ -121,7 +121,7 @@ vpp_printf(const char *s, ...)
 	gsize size;
 
 	va_start(ap, s);
-	gboolean r = g_output_stream_vprintf(g_stream, &size, NULL, NULL, s, ap);
+	gboolean r = g_output_stream_vprintf(g_stream_copy, &size, NULL, NULL, s, ap);
 	va_end(ap);
 
 	return r == TRUE;
